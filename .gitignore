@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# MomoGuard: raw data must never be uploaded
+data/raw/
+*.csv
+*.xlsx
+
+# Trained models and large files
+*.pkl
+*.h5
+*.tflite
+*.onnx
+*.pt
+
+# Android (for the app/ folder)
+*.apk
+*.aab
+*.iml
+.gradle/
+.idea/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
