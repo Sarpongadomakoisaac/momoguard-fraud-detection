@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MoMoGuard - MoMo Testing All Networks + Deep Scan</title>
+<title>MoMoGuard - MoMo Testing + Deep Scan + Voice</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#00CC66">
 <style>
@@ -15,6 +15,8 @@ h1 span{color:#222}
 textarea{width:100%;height:110px;border:2px solid #00CC66;border-radius:10px;padding:10px;font-size:16px;box-sizing:border-box}
 .examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .examples button{background:#E8FFF0;border:1px solid #00CC66;padding:7px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+.voiceBtn{background:#00CC66!important;color:white!important;font-weight:bold;border:2px solid #008844!important}
+.voiceOff{background:#ccc!important;color:#333!important}
 #result{margin-top:15px;padding:15px;border-radius:10px;display:none;text-align:center}
 .bar{height:12px;background:#eee;border-radius:10px;overflow:hidden;margin-top:8px}
 #fill{height:100%;width:0%;background:red;transition:0.5s}
@@ -30,14 +32,16 @@ mark.red{background:#FF9999;color:#000}
 <body>
 <div class="card">
 <h1>🛡️ MoMo<span>Guard</span></h1>
-<p class="sub"><b>MOMO TESTING ONLY - ALL NETWORKS</b><br>MTN MoMo • Telecel Cash • AirtelTigo Money (AT)<br><span class="tw">Sɔ MoMo Nkra Hwɛ Nkoaa - Network Nyinaa</span><br>MTN • Telecel • AirtelTigo</p>
-<p class="auto">⚡ AUTO-DETECT ON + 🧠 DEEP SCAN ON — ALL NETWORKS</p>
-<textarea id="msg" placeholder="Paste MoMo message here to test (MTN / Telecel / AT)... / Fa MoMo nkra hyɛ ha..."></textarea>
+<p class="sub"><b>MOMO TESTING ONLY - ALL NETWORKS</b><br>MTN MoMo • Telecel Cash • AirtelTigo Money (AT)<br><span class="tw">Sɔ MoMo Nkra Hwɛ Nkoaa - Network Nyinaa</span></p>
+<p class="auto">⚡ AUTO-DETECT ON + 🧠 DEEP SCAN ON + 🔊 VOICE ON</p>
+<textarea id="msg" placeholder="Paste MoMo message here to test (MTN / Telecel / AT)..."></textarea>
 <div class="examples">
 <button onclick="setMsg('MTN MoMo: You have won GH₵5000, click link to claim now http://momo-ghana-claim-prize.com')">🎁 MTN Test</button>
 <button onclick="setMsg('Telecel Cash: Your account will be blocked, send your PIN to unlock')">🔒 Telecel Test</button>
 <button onclick="setMsg('AirtelTigo: Hello, I sent GH₵200 to you by mistake, please send it back')">💸 AT Test</button>
 <button onclick="setMsg('Account will be blocked, send me your pin')">🚨 General Test</button>
+<button id="voiceToggle" class="voiceBtn" onclick="toggleVoice()">🔊 Voice: ON</button>
+<button onclick="speakLast()">🔁 Hear Again</button>
 </div>
 <div id="result">
 <div id="resultText" style="font-size:22px;font-weight:bold"></div>
@@ -53,16 +57,35 @@ mark.red{background:#FF9999;color:#000}
 <p class="small">⚠️ MoMo Testing ONLY - ALL NETWORKS. Do not enter real MoMo PINs.<br><span class="tw">⚠️ MoMo sɔhwɛ nkoaa - Network Nyinaa. Mfa wo MoMo PIN ankɔto hɔ.</span></p>
 </div>
 <script>
+let voiceOn=true;
+let lastVoice="";
+function toggleVoice(){
+voiceOn=!voiceOn;
+let b=document.getElementById('voiceToggle');
+b.innerText=voiceOn?'🔊 Voice: ON':'🔇 Voice: OFF';
+b.className=voiceOn?'voiceBtn':'voiceBtn voiceOff';
+if(voiceOn && lastVoice) speak(lastVoice);
+}
+function speak(text){
+if(!voiceOn) return;
+lastVoice=text;
+try{
+window.speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(text);
+u.lang='en-GH';
+u.rate=0.9;
+window.speechSynthesis.speak(u);
+}catch(e){}
+}
+function speakLast(){ if(lastVoice) speak(lastVoice); }
 function setMsg(t){document.getElementById('msg').value=t; scan();}
 function scan(){
 let original=document.getElementById('msg').value;
 let m=original.toLowerCase();
 if(m.length<5){document.getElementById('result').style.display='none';document.getElementById('highlightBox').style.display='none';document.getElementById('deepBox').style.display='none';return;}
-// ALL NETWORKS - MTN, TELECEL, AIRTELTIGO
 let momoWords=['momo','mobile money','mtn','telecel','telecel cash','airteltigo','airtel','tigo','at money','vodafone','wallet','cash-out','cash out','agent','mo-mo','*170#','*110#','*130#','*100#','gh₵','ghs','cedi','account'];
 let isMoMo=false;
 momoWords.forEach(w=>{if(m.includes(w)) isMoMo=true;});
-// PIN FIX - PIN / OTP = MoMo testing even without network word
 if(m.includes('pin')) isMoMo=true;
 if(m.includes('otp')) isMoMo=true;
 if(m.includes('password')) isMoMo=true;
@@ -70,7 +93,6 @@ if(m.includes('blocked') && m.includes('send')) isMoMo=true;
 if(m.includes('send back') && m.includes('mistake')) isMoMo=true;
 if(m.includes('won') && m.includes('claim')) isMoMo=true;
 if(m.includes('prize') && m.includes('claim')) isMoMo=true;
-// DETECT WHICH NETWORK - ALL NETWORKS
 let network='MoMo';
 if(m.includes('mtn') || m.includes('*170#')) network='MTN MoMo';
 else if(m.includes('telecel') || m.includes('vodafone') || m.includes('*110#')) network='Telecel Cash';
@@ -85,13 +107,13 @@ document.getElementById('resultText').innerText='ℹ️ NOT A MOMO MESSAGE';
 document.getElementById('resultTw').innerText='ℹ️ ƐNYƐ MOMO NKRA';
 document.getElementById('netText').innerText='Network: None - Not MoMo';
 document.getElementById('resultDesc').innerText='This is NOT a MoMo message. This app tests MoMo messages ONLY for MTN, Telecel, AirtelTigo.';
-document.getElementById('resultDescTw').innerText='Saa nkra yi nyɛ MoMo nkra. Saa app yi sɔ MoMo nkra nkoaa hwɛ - MTN, Telecel, AirtelTigo.';
+document.getElementById('resultDescTw').innerText='Saa nkra yi nyɛ MoMo nkra. Saa app yi sɔ MoMo nkra nkoaa hwɛ.';
 document.getElementById('fill').style.width='0%';
 document.getElementById('scoreText').innerText='Risk Score: 0% - Not MoMo';
 hb.style.display='none'; db.style.display='none';
+speak("This is not a MoMo message");
 return;
 }
-// ===== DEEP SCAN FOR ALL NETWORKS =====
 let high=['pin','otp','password','blocked','block','suspended','verify','claim','prize','won','win','lottery','congratulations','deactivated'];
 let medium=['urgent','click','link','send back','mistake','unlock','fee','charged','winner','reward'];
 let score=0; let reasons=[]; let warnings=[];
@@ -111,6 +133,9 @@ document.getElementById('resultDescTw').innerText=isFraud?'Saa MoMo nkra yi te s
 document.getElementById('fill').style.width=score+'%';
 document.getElementById('fill').style.background=isFraud?'red':'green';
 document.getElementById('scoreText').innerText='MoMo Risk Score: '+score+'%';
+// VOICE - THIS BE WHAT YOU ASK
+if(isFraud){ speak("Phishing, so be careful. This message is phishing, so be careful. Do not send your PIN."); }
+else { speak("The message is correct, no phishing. The message is correct, no phishing."); }
 let highlighted=original;
 high.forEach(w=>{let re=new RegExp('('+w+')','gi'); highlighted=highlighted.replace(re,'<mark class="red">$1</mark>');});
 medium.forEach(w=>{let re=new RegExp('('+w+')','gi'); highlighted=highlighted.replace(re,'<mark>$1</mark>');});
