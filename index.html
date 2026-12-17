@@ -21,6 +21,10 @@ textarea{width:100%;height:110px;border:2px solid #FFCC00;border-radius:10px;pad
 .small{font-size:12px;color:#888;text-align:center;margin-top:15px;line-height:1.5}
 .tw{color:#006400}
 .auto{font-size:13px;color:green;text-align:center;margin-top:5px;font-weight:bold}
+#deepBox{margin-top:12px;text-align:left;background:#FFFDF5;border:1px dashed #FFCC00;border-radius:10px;padding:10px;font-size:13px;line-height:1.6;display:none}
+#highlightBox{margin-top:10px;text-align:left;background:#F8F8F8;border-radius:10px;padding:10px;font-size:14px;line-height:1.6;display:none}
+mark{background:#FFE066;color:#000;font-weight:bold;padding:1px 3px;border-radius:3px}
+mark.red{background:#FF9999;color:#000}
 </style>
 </head>
 <body>
@@ -42,17 +46,24 @@ textarea{width:100%;height:110px;border:2px solid #FFCC00;border-radius:10px;pad
 <div class="bar"><div id="fill"></div></div>
 <div id="scoreText" style="font-size:13px;margin-top:5px"></div>
 </div>
+<div id="highlightBox"></div>
+<div id="deepBox"></div>
 <p class="small">⚠️ Demo for educational purposes. Do not enter real MoMo PINs.<br><span class="tw">⚠️ Yɛyɛɛ eyi sɛ adesua adeɛ. Mfa wo MoMo PIN ankɔto hɔ.</span></p>
 </div>
 <script>
 function setMsg(t){document.getElementById('msg').value=t; scan();}
 function scan(){
-let m=document.getElementById('msg').value.toLowerCase();
-if(m.length<5) return;
-let words=['won','win','prize','claim','click','link','pin','blocked','block','urgent','verify','send back','mistake','congratulations','lottery','gift','account'];
-let score=0;
-words.forEach(w=>{if(m.includes(w)) score+=18});
-if(m.includes('http')) score+=20;
+let original=document.getElementById('msg').value;
+let m=original.toLowerCase();
+if(m.length<5){document.getElementById('result').style.display='none';document.getElementById('highlightBox').style.display='none';document.getElementById('deepBox').style.display='none';return;}
+// DEEP SCAN - HIGH RISK = RED, MEDIUM = YELLOW
+let high=['pin','otp','password','blocked','block','suspended','verify','claim','prize','won','win','lottery','congratulations','deactivated'];
+let medium=['urgent','click','link','send back','mistake','gift','account','unlock','fee','charged','free','winner','reward'];
+let score=0; let reasons=[]; let warnings=[];
+high.forEach(w=>{if(m.includes(w)){score+=20; reasons.push("🔴 HIGH RISK: '"+w+"' found");}});
+medium.forEach(w=>{if(m.includes(w)){score+=10; warnings.push("🟡 SUSPICIOUS: '"+w+"' found - check this part well");}});
+if(m.includes('http')){score+=25; reasons.push("🔴 LINK found - check if link be real MTN / Telecel link");}
+if(m.includes('http') && !m.includes('mtn.com.gh') && !m.includes('telecel.com.gh') && !m.includes('airteltigo.com.gh')){score+=10; warnings.push("🟡 Link no be official MTN/Telecel link");}
 score=Math.min(score,95);
 let r=document.getElementById('result');
 r.style.display='block';
@@ -60,18 +71,32 @@ let isFraud=score>=40;
 r.style.background=isFraud?'#FFE0E0':'#D4F8D4';
 document.getElementById('resultText').innerText=isFraud?'⚠️ FRAUD DETECTED':'✅ LOOKS SAFE';
 document.getElementById('resultTw').innerText=isFraud?'⚠️ ƐYƐ NNAADAA':'✅ ƐYƐ PA';
-document.getElementById('resultDesc').innerText=isFraud?'This message looks like a scam. Do NOT click link or send PIN.':'No common scam words found. Still be careful.';
-document.getElementById('resultDescTw').innerText=isFraud?'Saa nkra yi te sɛ nnaadaa. Mma wo PIN anaa sika.':'Yɛanhu nnaadaa nsɛm biara. Nanso hwɛ yiye.';
+document.getElementById('resultDesc').innerText=isFraud?'This message looks like a scam. Do NOT click link or send PIN.':'No strong scam pattern found, but Deep Scan checked all words below.';
+document.getElementById('resultDescTw').innerText=isFraud?'Saa nkra yi te sɛ nnaadaa. Mma wo PIN anaa sika.':'Yɛanhu nnaadaa kɛseɛ biara. Nanso yɛahwehwɛ nsɛm no nyinaa.';
 document.getElementById('fill').style.width=score+'%';
 document.getElementById('fill').style.background=isFraud?'red':'green';
 document.getElementById('scoreText').innerText='Risk Score: '+score+'%';
+// HIGHLIGHT RISKY AREAS IN THE MESSAGE
+let highlighted=original;
+high.forEach(w=>{let re=new RegExp('('+w+')','gi'); highlighted=highlighted.replace(re,'<mark class="red">$1</mark>');});
+medium.forEach(w=>{let re=new RegExp('('+w+')','gi'); highlighted=highlighted.replace(re,'<mark>$1</mark>');});
+let hb=document.getElementById('highlightBox');
+hb.style.display='block';
+hb.innerHTML='<b>🔍 Deep Scan - Highlighted Message:</b><br>'+highlighted+'<br><small><mark class="red">Red = High Risk</mark> <mark>Yellow = Check Well</mark></small>';
+// DEEP SCAN BOX - ALWAYS SHOW, EVEN IF SAFE
+let db=document.getElementById('deepBox');
+db.style.display='block';
+let html='<b>🧠 DEEP SCAN REPORT:</b><br>';
+if(reasons.length>0) html+=reasons.join('<br>')+'<br>';
+if(warnings.length>0) html+=warnings.join('<br>')+'<br>';
+if(reasons.length==0 && warnings.length==0) html+='✅ No PIN request<br>✅ No fake link<br>✅ No scam words<br>✅ No urgent pressure<br>';
+if(!isFraud && (reasons.length>0 || warnings.length>0)) html+='<br>⚠️ <b>Even though e be SAFE, still check the yellow/red parts above well before you send money.</b>';
+if(isFraud) html+='<br>🚨 <b>Do NOT send PIN, do NOT click link, do NOT send money back.</b>';
+html+='<br><small>Deep Scan checked: PIN/OTP, links, scam words, urgency, account threats.</small>';
+db.innerHTML=html;
 }
-document.getElementById('msg').addEventListener('paste', function(){
-setTimeout(scan, 50);
-});
-document.getElementById('msg').addEventListener('input', function(){
-scan();
-});
+document.getElementById('msg').addEventListener('paste', function(){setTimeout(scan, 50);});
+document.getElementById('msg').addEventListener('input', function(){scan();});
 </script>
 </body>
 </html>
