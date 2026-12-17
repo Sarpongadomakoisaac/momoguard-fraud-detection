@@ -21,12 +21,14 @@ button.scan{width:100%;background:#FFCC00;border:none;padding:14px;border-radius
 #fill{height:100%;width:0%;background:red;transition:0.5s}
 .small{font-size:12px;color:#888;text-align:center;margin-top:15px;line-height:1.5}
 .tw{color:#006400}
+.auto{font-size:12px;color:green;text-align:center;margin-top:5px}
 </style>
 </head>
 <body>
 <div class="card">
 <h1>🛡️ MoMo<span>Guard</span></h1>
 <p class="sub">Detect MoMo Fraud & SMS Phishing in Ghana<br><span class="tw">Hwehwɛ MoMo Nnansia & SMS Nnaadaa wɔ Ghana</span></p>
+<p class="auto">⚡ Auto-Detect ON — Just paste, e go scan by itself / Fa nkra no hyɛ mu, e go hwehwɛ ankasa</p>
 
 <textarea id="msg" placeholder="Paste the suspicious message here... / Fa nkra a wosusu ho no hyɛ ha..."></textarea>
 
@@ -51,9 +53,10 @@ button.scan{width:100%;background:#FFCC00;border:none;padding:14px;border-radius
 </div>
 
 <script>
-function setMsg(t){document.getElementById('msg').value=t;}
+function setMsg(t){document.getElementById('msg').value=t; scan();}
 function scan(){
 let m=document.getElementById('msg').value.toLowerCase();
+if(m.length<5) return;
 let words=['won','win','prize','claim','click','link','pin','blocked','block','urgent','verify','send back','mistake','congratulations','lottery','gift','account'];
 let score=0;
 words.forEach(w=>{if(m.includes(w)) score+=18});
@@ -71,6 +74,12 @@ document.getElementById('fill').style.width=score+'%';
 document.getElementById('fill').style.background=isFraud?'red':'green';
 document.getElementById('scoreText').innerText='Risk Score / Nnaadaa Ho Anidasoɔ: '+score+'%';
 }
+// AUTO-DETECT: scan as you paste/type
+let timer;
+document.getElementById('msg').addEventListener('input', function(){
+clearTimeout(timer);
+timer=setTimeout(scan, 800);
+});
 </script>
 </body>
 </html>
