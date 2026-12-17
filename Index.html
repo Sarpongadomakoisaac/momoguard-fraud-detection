@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MoMoGuard - Web Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;text-align:center;padding:20px;background:#f2f2f2}
+.box{background:white;padding:20px;border-radius:10px;max-width:500px;margin:auto}
+textarea{width:95%;height:100px;padding:10px}
+button{padding:12px 25px;background:#FFCC00;border:none;font-size:16px;border-radius:8px;cursor:pointer}
+#result{font-size:22px;font-weight:bold;margin-top:20px}
+.safe{color:green}.risk{color:red}.sus{color:orange}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🛡️ MoMoGuard</h1>
+<p>Detect MoMo Fraud & SMS Phishing in Ghana</p>
+<textarea id="msg" placeholder="Paste MoMo SMS here... e.g. You have won GH₵5000, click link to claim"></textarea><br><br>
+<button onclick="check()">Scan Message</button>
+<div id="result"></div>
+<p id="reason"></p>
+</div>
+
+<script>
+function check(){
+  let text = document.getElementById("msg").value.toLowerCase();
+  let result = document.getElementById("result");
+  let reason = document.getElementById("reason");
+  let bad = ["won", "claim", "pin", "verify", "blocked", "click", "http", "urgent", "congratulations", "gift"];
+  let found = bad.filter(w => text.includes(w));
+  if(text === ""){ result.innerHTML="Please paste a message first"; return; }
+  if(found.length >= 2){
+    result.innerHTML="❌ HIGH RISK - This message contains phishing";
+    result.className="risk";
+    reason.innerHTML="Suspicious words found: " + found.join(", ");
+  } else if(found.length == 1){
+    result.innerHTML="⚠️ SUSPICIOUS";
+    result.className="sus";
+    reason.innerHTML="Suspicious word found: " + found.join(", ");
+  } else {
+    result.innerHTML="✅ SAFE - This message is clean";
+    result.className="safe";
+    reason.innerHTML="No phishing pattern found";
+  }
+}
+</script>
+</body>
+</html>
