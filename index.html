@@ -57,14 +57,23 @@ function scan(){
 let original=document.getElementById('msg').value;
 let m=original.toLowerCase();
 if(m.length<5){document.getElementById('result').style.display='none';document.getElementById('highlightBox').style.display='none';document.getElementById('deepBox').style.display='none';return;}
-let momoWords=['momo','mobile money','mtn','telecel','telecel cash','airteltigo','airtel','tigo','at money','vodafone','wallet','cash-out','cash out','agent','mo-mo','*170#','*110#','*130#','*100#','gh₵','ghs','cedi'];
+
+// 1. MOMO WORDS - ALL NETWORKS
+let momoWords=['momo','mobile money','mtn','telecel','telecel cash','airteltigo','airtel','tigo','at money','vodafone','wallet','cash-out','cash out','agent','mo-mo','*170#','*110#','*130#','*100#','gh₵','ghs','cedi','account'];
 let isMoMo=false;
 momoWords.forEach(w=>{if(m.includes(w)) isMoMo=true;});
-if(m.includes('pin') && (m.includes('blocked') || m.includes('block') || m.includes('account') || m.includes('send'))) isMoMo=true;
-if(m.includes('otp') || m.includes('password')) isMoMo=true;
+
+// 2. PIN FIX - THIS BE THE MAIN FIX
+// If message talk about PIN / BLOCKED / OTP / ACCOUNT, e be MoMo fraud even if e no mention MTN
+if(m.includes('pin')) isMoMo=true;
+if(m.includes('otp')) isMoMo=true;
+if(m.includes('password')) isMoMo=true;
+if(m.includes('blocked') && m.includes('send')) isMoMo=true;
 if(m.includes('send back') && m.includes('mistake')) isMoMo=true;
 if(m.includes('won') && m.includes('claim')) isMoMo=true;
 if(m.includes('prize') && m.includes('claim')) isMoMo=true;
+
+// 3. DETECT NETWORK
 let network='MoMo';
 if(m.includes('mtn')) network='MTN MoMo';
 else if(m.includes('telecel')||m.includes('vodafone')) network='Telecel Cash';
@@ -72,7 +81,8 @@ else if(m.includes('airteltigo')||m.includes('airtel')||m.includes('tigo')||m.in
 else if(m.includes('*170#')) network='MTN MoMo';
 else if(m.includes('*110#')) network='Telecel Cash';
 else if(m.includes('*130#')) network='AirtelTigo Money (AT)';
-else if(m.includes('pin')||m.includes('otp')) network='MoMo (General)';
+else if(m.includes('pin')||m.includes('otp')||m.includes('account')) network='MoMo (General)';
+
 let r=document.getElementById('result');
 let hb=document.getElementById('highlightBox');
 let db=document.getElementById('deepBox');
@@ -93,8 +103,8 @@ let medium=['urgent','click','link','send back','mistake','unlock','fee','charge
 let score=0; let reasons=[]; let warnings=[];
 high.forEach(w=>{if(m.includes(w)){score+=20; reasons.push("🔴 HIGH RISK: '"+w+"' found");}});
 medium.forEach(w=>{if(m.includes(w)){score+=10; warnings.push("🟡 SUSPICIOUS: '"+w+"' found - check this part well");}});
-if(m.includes('http')){score+=25; reasons.push("🔴 LINK found - check if link be real MTN / Telecel link");}
-if(m.includes('http') && !m.includes('mtn.com.gh') && !m.includes('telecel.com.gh') && !m.includes('airteltigo.com.gh')){score+=10; warnings.push("🟡 Link no be official MTN/Telecel link");}
+if(m.includes('http')){score+=25; reasons.push("🔴 LINK found - check if link be real MTN / Telecel / AirtelTigo link");}
+if(m.includes('http') && !m.includes('mtn.com.gh') && !m.includes('telecel.com.gh') && !m.includes('airteltigo.com.gh')){score+=10; warnings.push("🟡 Link no be official MTN / Telecel / AirtelTigo link");}
 score=Math.min(score,95);
 r.style.display='block';
 let isFraud=score>=40;
@@ -102,8 +112,8 @@ r.style.background=isFraud?'#FFE0E0':'#D4F8D4';
 document.getElementById('resultText').innerText=isFraud?'⚠️ FRAUD DETECTED':'✅ LOOKS SAFE';
 document.getElementById('resultTw').innerText=isFraud?'⚠️ ƐYƐ NNAADAA':'✅ ƐYƐ PA';
 document.getElementById('netText').innerText='📱 Network: '+network+' | All Networks Supported';
-document.getElementById('resultDesc').innerText=isFraud?'This message looks like a scam. Do NOT click link or send PIN.':'No common scam words found. Still be careful.';
-document.getElementById('resultDescTw').innerText=isFraud?'Saa nkra yi te sɛ nnaadaa. Mma wo PIN anaa sika.':'Yɛanhu nnaadaa nsɛm biara. Nanso hwɛ yiye.';
+document.getElementById('resultDesc').innerText=isFraud?'This '+network+' message looks like a scam. Do NOT click link or send PIN.':'This '+network+' message looks safe. No common scam words found.';
+document.getElementById('resultDescTw').innerText=isFraud?'Saa nkra yi te sɛ nnaadaa. Mma wo PIN anaa sika.':'Saa nkra yi yɛ pa. Yɛanhu nnaadaa nsɛm biara.';
 document.getElementById('fill').style.width=score+'%';
 document.getElementById('fill').style.background=isFraud?'red':'green';
 document.getElementById('scoreText').innerText='Risk Score: '+score+'%';
@@ -113,13 +123,12 @@ medium.forEach(w=>{let re=new RegExp('('+w+')','gi'); highlighted=highlighted.re
 hb.style.display='block';
 hb.innerHTML='<b>🔍 Deep Scan - Highlighted Message:</b><br>'+highlighted+'<br><small><mark class="red">Red = High Risk</mark> <mark>Yellow = Check Well</mark></small>';
 db.style.display='block';
-let html='<b>🧠 DEEP SCAN REPORT:</b><br>';
+let html='<b>🧠 DEEP SCAN REPORT - MOMO ONLY | '+network+':</b><br>';
 if(reasons.length>0) html+=reasons.join('<br>')+'<br>';
 if(warnings.length>0) html+=warnings.join('<br>')+'<br>';
-if(reasons.length==0 && warnings.length==0) html+='✅ No PIN request<br>✅ No fake link<br>✅ No scam words<br>✅ No urgent pressure<br>';
-if(!isFraud && (reasons.length>0 || warnings.length>0)) html+='<br>⚠️ <b>Even though e be SAFE, still check the yellow/red parts above well.</b>';
+if(reasons.length==0 && warnings.length==0) html+='✅ No PIN request<br>✅ No fake link<br>✅ No MoMo scam words<br>✅ No urgent pressure<br>';
+if(!isFraud && (reasons.length>0 || warnings.length>0)) html+='<br>⚠️ <b>Even though e be SAFE, still check the yellow/red parts above well before you send money.</b>';
 if(isFraud) html+='<br>🚨 <b>Do NOT send PIN, do NOT click link, do NOT send money back.</b>';
-html+='<br><small>Deep Scan checked: PIN/OTP, links, scam words, urgency, account threats.</small>';
 db.innerHTML=html;
 }
 document.getElementById('msg').addEventListener('paste', function(){setTimeout(scan, 50);});
