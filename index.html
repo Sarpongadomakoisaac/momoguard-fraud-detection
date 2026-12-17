@@ -13,7 +13,6 @@ h1{color:#FFCC00;text-align:center;margin:5px 0;font-size:32px}
 h1 span{color:#222}
 .sub{text-align:center;color:#555;font-size:14px;line-height:1.4}
 textarea{width:100%;height:110px;border:2px solid #FFCC00;border-radius:10px;padding:10px;font-size:16px;box-sizing:border-box}
-button.scan{width:100%;background:#FFCC00;border:none;padding:14px;border-radius:10px;font-size:18px;font-weight:bold;margin-top:10px;cursor:pointer}
 .examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .examples button{background:#FFF3CD;border:1px solid #FFCC00;padding:7px 10px;border-radius:20px;font-size:12px;cursor:pointer}
 #result{margin-top:15px;padding:15px;border-radius:10px;display:none;text-align:center}
@@ -21,25 +20,20 @@ button.scan{width:100%;background:#FFCC00;border:none;padding:14px;border-radius
 #fill{height:100%;width:0%;background:red;transition:0.5s}
 .small{font-size:12px;color:#888;text-align:center;margin-top:15px;line-height:1.5}
 .tw{color:#006400}
-.auto{font-size:12px;color:green;text-align:center;margin-top:5px}
+.auto{font-size:13px;color:green;text-align:center;margin-top:5px;font-weight:bold}
 </style>
 </head>
 <body>
 <div class="card">
 <h1>🛡️ MoMo<span>Guard</span></h1>
 <p class="sub">Detect MoMo Fraud & SMS Phishing in Ghana<br><span class="tw">Hwehwɛ MoMo Nnansia & SMS Nnaadaa wɔ Ghana</span></p>
-<p class="auto">⚡ Auto-Detect ON — Just paste, e go scan by itself / Fa nkra no hyɛ mu, e go hwehwɛ ankasa</p>
-
+<p class="auto">⚡ AUTO-DETECT ON — Copy message, Paste here, e go detect by itself!</p>
 <textarea id="msg" placeholder="Paste the suspicious message here... / Fa nkra a wosusu ho no hyɛ ha..."></textarea>
-
 <div class="examples">
-<button onclick="setMsg('You have won GH₵5000, click link to claim now')">🎁 Won Prize / Wadi Nkonim</button>
-<button onclick="setMsg('Your MoMo account will be blocked, send your PIN to unlock')">🔒 Blocked Account / Wɔbɛsi Wo Akant</button>
-<button onclick="setMsg('Hello, I sent GH₵200 to you by mistake, please send it back')">💸 Wrong Transfer / Mfomso Transfer</button>
+<button onclick="setMsg('You have won GH₵5000, click link to claim now')">🎁 Won Prize</button>
+<button onclick="setMsg('Your MoMo account will be blocked, send your PIN to unlock')">🔒 Blocked Account</button>
+<button onclick="setMsg('Hello, I sent GH₵200 to you by mistake, please send it back')">💸 Wrong Transfer</button>
 </div>
-
-<button class="scan" onclick="scan()">Scan Message / Hwehwɛ Nkra No</button>
-
 <div id="result">
 <div id="resultText" style="font-size:22px;font-weight:bold"></div>
 <div id="resultTw" style="font-size:16px;font-weight:bold;color:#006400;margin-top:3px"></div>
@@ -48,10 +42,8 @@ button.scan{width:100%;background:#FFCC00;border:none;padding:14px;border-radius
 <div class="bar"><div id="fill"></div></div>
 <div id="scoreText" style="font-size:13px;margin-top:5px"></div>
 </div>
-
-<p class="small">⚠️ Demo for educational purposes. Do not enter real MoMo PINs or passwords.<br><span class="tw">⚠️ Yɛyɛɛ eyi sɛ adesua adeɛ. Mfa wo MoMo PIN ankɔto hɔ.</span></p>
+<p class="small">⚠️ Demo for educational purposes. Do not enter real MoMo PINs.<br><span class="tw">⚠️ Yɛyɛɛ eyi sɛ adesua adeɛ. Mfa wo MoMo PIN ankɔto hɔ.</span></p>
 </div>
-
 <script>
 function setMsg(t){document.getElementById('msg').value=t; scan();}
 function scan(){
@@ -72,13 +64,13 @@ document.getElementById('resultDesc').innerText=isFraud?'This message looks like
 document.getElementById('resultDescTw').innerText=isFraud?'Saa nkra yi te sɛ nnaadaa. Mma wo PIN anaa sika.':'Yɛanhu nnaadaa nsɛm biara. Nanso hwɛ yiye.';
 document.getElementById('fill').style.width=score+'%';
 document.getElementById('fill').style.background=isFraud?'red':'green';
-document.getElementById('scoreText').innerText='Risk Score / Nnaadaa Ho Anidasoɔ: '+score+'%';
+document.getElementById('scoreText').innerText='Risk Score: '+score+'%';
 }
-// AUTO-DETECT: scan as you paste/type
-let timer;
+document.getElementById('msg').addEventListener('paste', function(){
+setTimeout(scan, 50);
+});
 document.getElementById('msg').addEventListener('input', function(){
-clearTimeout(timer);
-timer=setTimeout(scan, 800);
+scan();
 });
 </script>
 </body>
