@@ -39,33 +39,33 @@ text,label
 "Hello sir your transaction failed send PIN so we can refund your money",fraud
 "You have been selected for government MoMo grant pay registration fee first",fraud
 "Telecel agent here confirm your PIN to stop fraud on your account",fraud
-Hello mum I will come home for dinner tonight	legit
-Hi Kwame please meet me at the office tomorrow at 9am for our meeting	legit
-Good morning how are you doing today	legit
-Please call me when you reach home	legit
-I am on my way to Accra now see you soon	legit
-Happy birthday to you enjoy your day	legit
-Thank you for the money you sent yesterday God bless you	legit
-We have class tomorrow morning do not be late	legit
-Please bring my book when you are coming	legit
-I will send you the transport money in the evening	legit
-Your parcel has arrived at the station please come and pick it	legit
-Reminder your appointment is on Friday at 10am	legit
-The meeting has been postponed to next week	legit
-I received your message I will reply soon	legit
-Please buy some rice and oil on your way home	legit
-Church service starts at 8am tomorrow	legit
-I am at the market now what do you need	legit
-Congratulations on your graduation we are proud of you	legit
-Please check your email I sent the documents	legit
-Let us meet at the bus stop at 5pm	legit
-Send me your PIN now or your account will be deleted	fraud
-You have won a free phone pay delivery fee to claim it	fraud
-Confirm your OTP code to receive your refund	fraud
-Your wallet is locked verify your secret PIN immediately	fraud
-I am MTN agent give me the code sent to your phone	fraud
-Pay GHS 20 now to unlock your GHS 1000 bonus	fraud
-Click this link and enter your MoMo PIN to win	fraud
-Your account will be frozen today send PIN to stop it	fraud
-Wrong transfer please return the money and share OTP	fraud
-Free data bundle claim now by sending your PIN	fraud
+"Hello mum I will come home for dinner tonight",legit
+"Hi Kwame please meet me at the office tomorrow at 9am for our meeting",legit
+"Good morning how are you doing today",legit
+"Please call me when you reach home",legit
+"I am on my way to Accra now see you soon",legit
+"Happy birthday to you enjoy your day",legit
+"Thank you for the money you sent yesterday God bless you",legit
+"We have class tomorrow morning do not be late",legit
+"Please bring my book when you are coming",legit
+"I will send you the transport money in the evening",legit
+"Your parcel has arrived at the station please come and pick it",legit
+"Reminder your appointment is on Friday at 10am",legit
+"The meeting has been postponed to next week",legit
+"I received your message I will reply soon",legit
+"Please buy some rice and oil on your way home",legit
+"Church service starts at 8am tomorrow",legit
+"I am at the market now what do you need",legit
+"Congratulations on your graduation we are proud of you",legit
+"Please check your email I sent the documents",legit
+"Let us meet at the bus stop at 5pm",legit
+"Send me your PIN now or your account will be deleted",fraud
+"You have won a free phone pay delivery fee to claim it",fraud
+"Confirm your OTP code to receive your refund",fraud
+"Your wallet is locked verify your secret PIN immediately",fraud
+"I am MTN agent give me the code sent to your phone",fraud
+"Pay GHS 20 now to unlock your GHS 1000 bonus",fraud
+"Click this link and enter your MoMo PIN to win",fraud
+"Your account will be frozen today send PIN to stop it",fraud
+"Wrong transfer please return the money and share OTP",fraud
+"Free data bundle claim now by sending your PIN",fraud
