@@ -1,34 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MoMoGuard - MoMo Testing + Deep Scan + Voice + Server</title>
-<meta name="theme-color" content="#00CC66">
+<title>MoMoGuard Pro</title>
+<meta name="theme-color" content="#0d1117">
 <style>
-body{background:#00CC66;font-family:Arial;margin:0;padding:15px}
-.card{background:white;max-width:650px;margin:auto;padding:20px;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
-h1{text-align:center;margin:0}
-.sub{text-align:center;font-weight:bold;color:#555}
-textarea{width:100%;height:110px;padding:12px;border-radius:10px;border:2px solid #00CC66;font-size:16px;box-sizing:border-box}
-button{padding:10px 12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin:4px 2px}
-.btn-green{background:#00CC66;color:white}
-.btn-dark{background:#222;color:white}
-.btn-red{background:#ff4444;color:white;width:100%;padding:13px;margin-top:10px}
-#result{padding:15px;border-radius:12px;margin-top:15px;text-align:center;font-weight:bold;display:none}
-#scoreText{font-size:14px;margin-top:5px}
-#highlightBox,#deepBox{background:#f8f8f8;padding:12px;border-radius:10px;margin-top:10px;font-size:14px;display:none;white-space:pre-wrap}
-.red{background:#ffcccc;padding:1px 4px;border-radius:4px}
-.yellow{background:#fff3a6;padding:1px 4px;border-radius:4px}
-.example{background:#eee}
+body{background:#0d1117;font-family:Arial;margin:0;padding:15px;color:white}
+.card{max-width:650px;margin:auto;padding:20px}
+h1{text-align:center;margin:0;font-size:30px}
+.sub{text-align:center;color:#c9d1d9;font-size:14px}
+label{display:block;font-weight:bold;margin:16px 0 8px}
+textarea,input{width:100%;padding:13px;border-radius:10px;border:1px solid #30363d;background:#161b22;color:white;font-size:16px;box-sizing:border-box}
+textarea{height:110px}
+button{padding:11px 12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin:4px 2px}
+.example{background:#21262d;color:white}
+.btn-yellow{background:#ffcc00;color:black;width:100%;padding:15px;font-size:16px;margin-top:14px}
+.btn-dark{background:#21262d;color:white}
+.btn-red{background:#ff4444;color:white;width:100%;padding:13px;margin-top:14px}
+.net{display:flex;gap:8px}
+.net button{flex:1;background:#161b22;color:white;border:1px solid #30363d}
+.net button.active{background:#ffcc00;color:black}
+#result{padding:18px;border-radius:14px;margin-top:18px;text-align:center;font-weight:bold;display:none}
+#resultText{font-size:20px;line-height:1.4}
+.row{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.2);padding:8px 0;margin-top:8px}
+#highlightBox,#deepBox{background:#161b22;border:1px solid #30363d;padding:14px;border-radius:12px;margin-top:14px;font-size:15px;display:none;line-height:1.6;word-break:break-word}
+#highlightBox b,#deepBox b{color:#ffcc00}
+.red{background:#ffcccc;color:black;padding:1px 4px;border-radius:4px}
+.yellow{background:#ffcc00;color:black;padding:1px 4px;border-radius:4px}
 </style>
 </head>
 <body>
 <div class="card">
-<h1>🛡️ MoMoGuard</h1>
-<p class="sub">MOMO TESTING ONLY - ALL NETWORKS - WITH SERVER</p>
+<h1>🛡️ MoMoGuard Pro</h1>
+<p class="sub">AI + Deep Scan Fraud Detection (WITH SERVER)</p>
 
-<textarea id="msg" placeholder="Paste MoMo message here..."></textarea>
+<label>Paste SMS / WhatsApp Message:</label>
+<textarea id="msg" placeholder="Paste suspicious message here..."></textarea>
 
 <div>
 <button class="example" onclick="setMsg('MTN MoMo: You have won GHS 5000 prize, send your PIN to claim')">Test Fraud 1</button>
@@ -36,113 +44,116 @@ button{padding:10px 12px;border:none;border-radius:10px;font-weight:bold;cursor:
 <button class="example" onclick="setMsg('MTN MoMo: You received GHS 200 from 0551234567. Balance GHS 1200. Ref: 123456')">Test Safe</button>
 </div>
 
+<label>Sender ID / Number (Optional):</label>
+<input id="sender" placeholder="e.g. MTN, 024XXXXXXX, Unknown">
+
+<label>Select Network:</label>
+<div class="net">
+<button class="active" onclick="setNet(this,'MTN')">MTN</button>
+<button onclick="setNet(this,'Telecel')">Telecel</button>
+<button onclick="setNet(this,'AT')">AT</button>
+</div>
+
+<button class="btn-yellow" id="analyzeBtn" onclick="scan()">🔍 Analyze Message</button>
 <div>
-<button class="btn-green" onclick="scan()">Check Message</button>
 <button class="btn-dark" onclick="toggleVoice()">Voice: ON</button>
 <button class="btn-dark" onclick="speakLast()">Hear Again</button>
 </div>
 
-<div id="result"><div id="resultText"></div><div id="scoreText"></div><div id="networkText"></div></div>
+<div id="result">
+<div id="resultText"></div>
+<div class="row"><span>Risk Score:</span><span id="scoreText"></span></div>
+<div class="row"><span>Network:</span><span id="networkText"></span></div>
+<div class="row"><span>Sender:</span><span id="senderText"></span></div>
+</div>
 <div id="highlightBox"></div>
 <div id="deepBox"></div>
 
 <button class="btn-red" onclick="reportFraud()">🚨 Report This Fraud to MoMoGuard Server</button>
-<p style="text-align:center;font-size:12px;color:#888">Server: Firebase Firestore • Ghana • No messages stored on phone</p>
+<p style="text-align:center;font-size:12px;color:#888">Server: Render AI + Firebase Firestore • Ghana</p>
 </div>
 
 <script>
-let voiceOn=true, lastSpoken="";
-window.lastNetwork="Unknown";
+let voiceOn=true,lastSpoken="",selectedNetwork="MTN";
+window.lastNetwork="MTN";
+function setNet(btn,n){selectedNetwork=n;window.lastNetwork=n;document.querySelectorAll('.net button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
 function toggleVoice(){voiceOn=!voiceOn;event.target.innerText="Voice: "+(voiceOn?"ON":"OFF");}
-function speak(text){
-  if(!voiceOn) return;
-  lastSpoken=text;
-  window.speechSynthesis.cancel();
-  let u=new SpeechSynthesisUtterance(text);
-  u.lang='en-GH'; u.rate=0.9;
-  window.speechSynthesis.speak(u);
-}
-function speakLast(){ if(lastSpoken) speak(lastSpoken); }
-function setMsg(t){document.getElementById('msg').value=t; scan();}
-function scan(){
-  let original=document.getElementById('msg').value;
+function speak(text){if(!voiceOn)return;lastSpoken=text;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-GH';u.rate=0.9;speechSynthesis.speak(u);}
+function speakLast(){if(lastSpoken)speak(lastSpoken);}
+function setMsg(t){document.getElementById('msg').value=t;scan();}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+async function scan(){
+  let original=document.getElementById('msg').value.trim();
+  let sender=document.getElementById('sender').value.trim();
+  if(!original){alert("Paste a message first");return;}
   let m=original.toLowerCase();
-  if(!original.trim()){document.getElementById('result').style.display='none';return;}
-  let momoWords=['momo','mtn','telecel','airteltigo','at money','ecash','pin','otp','balance','withdraw','send money'];
-  let isMoMo=momoWords.some(w=>m.includes(w));
-  if(m.includes('pin')) isMoMo=true;
-  if(m.includes('otp')) isMoMo=true;
-  let network="Unknown";
-  if(m.includes('mtn')) network="MTN MoMo";
-  else if(m.includes('telecel')) network="Telecel Cash";
-  else if(m.includes('airteltigo')||m.includes('at money')) network="AirtelTigo Money";
+  let btn=document.getElementById('analyzeBtn');
+  btn.innerText="⏳ Analyzing... Server fit take 30 seconds wake up";btn.disabled=true;
+
+  let network=selectedNetwork;
+  if(m.includes('telecel'))network="Telecel";
+  else if(m.includes('airteltigo')||m.includes('at money'))network="AT";
+  else if(m.includes('mtn'))network="MTN";
   window.lastNetwork=network;
-  if(!isMoMo){
-    let r=document.getElementById('result'); r.style.display='block'; r.style.background='#eee';
-    document.getElementById('resultText').innerText="⚠️ NOT A MOMO MESSAGE";
-    document.getElementById('scoreText').innerText="Paste a MoMo message to check";
-    document.getElementById('networkText').innerText="";
-    document.getElementById('highlightBox').style.display='none';
-    document.getElementById('deepBox').style.display='none';
-    speak("This is not a momo message");
-    return;
-  }
-  let high=['pin','otp','blocked','claim','prize','won','verify','suspended','account blocked'];
+
+  let high=['pin','otp','blocked','claim','prize','won','verify','suspended'];
   let medium=['urgent','click','link','send back','confirm','update'];
-  let score=0, reasons=[];
-  high.forEach(w=>{ if(m.includes(w)){score+=20; reasons.push("HIGH RISK: "+w+" found (+20)");} });
-  medium.forEach(w=>{ if(m.includes(w)){score+=10; reasons.push("MEDIUM RISK: "+w+" found (+10)");} });
-  if(m.includes('http')){score+=25; reasons.push("HIGH RISK: Link found (+25)"); if(!m.includes('mtn.com.gh')&&!m.includes('telecel.com.gh')&&!m.includes('airteltigo.com.gh')){score+=10; reasons.push("FAKE LINK: Not official MTN/Telecel/AT domain (+10)");}}
-  score=Math.min(score,95);
-  let isFraud=score>=40;
-  let r=document.getElementById('result'); r.style.display='block';
-  r.style.background=isFraud?'#ffcccc':'#ccffcc';
-  document.getElementById('resultText').innerText=isFraud?'🚨 FRAUD - PHISHING, SO BE CAREFUL':'✅ SAFE - THE MESSAGE IS CORRECT, NO PHISHING';
-  document.getElementById('scoreText').innerText="Risk Score: "+score+"% | Network: "+network;
-  document.getElementById('networkText').innerText="";
-  let highlighted=original;
-  high.forEach(w=>{ let re=new RegExp('('+w+')','gi'); highlighted=highlighted.replace(re,'<span class="red">$1</span>'); });
-  medium.forEach(w=>{ let re=new RegExp('('+w+')','gi'); highlighted=highlighted.replace(re,'<span class="yellow">$1</span>'); });
-  let hb=document.getElementById('highlightBox'); hb.style.display='block'; hb.innerHTML="<b>Highlighted Message:</b><br>"+highlighted;
-  let db=document.getElementById('deepBox'); db.style.display='block';
-  db.innerHTML="<b>DEEP SCAN REPORT</b><br>Network: "+network+"<br>Score: "+score+"%<br><br>"+(reasons.length?reasons.join('<br>'):"No PIN request, No fake link, No urgent words. Message looks clean.");
-  if(isFraud) speak("Phishing, so be careful. This message is phishing, so be careful. Do not send your PIN.");
-  else speak("The message is correct, no phishing. The message is correct, no phishing.");
+  let localScore=0,reasons=[];
+  high.forEach(w=>{if(m.includes(w)){localScore+=20;reasons.push("🔴 HIGH RISK: "+w+" found (+20)");}});
+  medium.forEach(w=>{if(m.includes(w)){localScore+=10;reasons.push("🟠 MEDIUM RISK: "+w+" found (+10)");}});
+  if(m.includes('http')){localScore+=25;reasons.push("🔴 HIGH RISK: Link found (+25)");
+    if(!m.includes('mtn.com.gh')&&!m.includes('telecel.com.gh')&&!m.includes('airteltigo.com.gh')){localScore+=10;reasons.push("🔴 FAKE LINK: Not official domain (+10)");}}
+  if(sender&&!/mtn|telecel|at|vodafone/i.test(sender))reasons.push("🟠 MEDIUM RISK: Sender is not official network ID");
+  localScore=Math.min(localScore,95);
+
+  let score=localScore,isFraud=localScore>=40,serverNote="Deep Scan score used";
+  try{
+    let res=await fetch('https://momoguard-fraud-detection.onrender.com/predict',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text:original})
+    });
+    let data=await res.json();
+    score=Math.round(data.fraud_probability);
+    isFraud=(data.prediction==='fraud'||score>=50);
+    serverNote="AI Server prediction: "+data.prediction;
+  }catch(e){serverNote="AI Server no respond, Deep Scan score used";}
+
+  let r=document.getElementById('result');r.style.display='block';
+  r.style.background=isFraud?'#5a0d0d':'#0d3b1e';
+  r.style.border=isFraud?'2px solid #ff2b2b':'2px solid #2ea043';
+  document.getElementById('resultText').innerText=isFraud?'🚨 FRAUD - PHISHING\nSO BE CAREFUL':'✅ SAFE - LEGIT\nMESSAGE LOOKS OK';
+  document.getElementById('scoreText').innerText=score+"%";
+  document.getElementById('networkText').innerText=network;
+  document.getElementById('senderText').innerText=sender||"Not provided";
+
+  let highlighted=esc(original);
+  high.forEach(w=>{highlighted=highlighted.replace(new RegExp('('+w+')','gi'),'<span class="red">$1</span>');});
+  medium.forEach(w=>{highlighted=highlighted.replace(new RegExp('('+w+')','gi'),'<span class="yellow">$1</span>');});
+  let hb=document.getElementById('highlightBox');hb.style.display='block';
+  hb.innerHTML="<b>Highlighted Message:</b><br>"+highlighted;
+
+  let db=document.getElementById('deepBox');db.style.display='block';
+  db.innerHTML="<b>📋 DEEP SCAN REPORT</b><br>Network: "+network+"<br>Score: "+score+"%<br>"+serverNote+"<br><br>"+(reasons.length?reasons.join('<br>'):"🟢 No PIN request, no fake link, no urgent words. Message looks clean.");
+
+  speak(isFraud?"Phishing, so be careful. Do not send your PIN.":"The message is correct, no phishing.");
+  btn.innerText="🔍 Analyze Message";btn.disabled=false;
+  r.scrollIntoView({behavior:'smooth'});
 }
-document.getElementById('msg').addEventListener('input',()=>scan());
-document.getElementById('msg').addEventListener('paste',()=>setTimeout(scan,50));
 </script>
 
-<!-- SERVER - FIREBASE -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyAqt8xMJTC2I4QOQipDijgF7eU-A8SWWQ4",
-  authDomain: "momoguard-fraud-detection.firebaseapp.com",
-  projectId: "momoguard-fraud-detection",
-  storageBucket: "momoguard-fraud-detection.firebasestorage.app",
-  messagingSenderId: "68253927326",
-  appId: "1:68253927326:web:ddb39155a2712b84eaf88f"
-};
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-window.reportFraud = async function(){
-  let msg = document.getElementById('msg').value;
-  let scoreText = document.getElementById('scoreText').innerText;
-  if(!msg.trim()){ alert("Paste a message first!"); return; }
+const firebaseConfig={apiKey:"AIzaSyAqt8xMJTC2I4QOQipDijgF7eU-A8SWWQ4",authDomain:"momoguard-fraud-detection.firebaseapp.com",projectId:"momoguard-fraud-detection",storageBucket:"momoguard-fraud-detection.firebasestorage.app",messagingSenderId:"68253927326",appId:"1:68253927326:web:ddb39155a2712b84eaf88f"};
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);
+window.reportFraud=async function(){
+  let msg=document.getElementById('msg').value;
+  if(!msg.trim()){alert("Paste a message first!");return;}
   try{
-    await addDoc(collection(db, "fraud_reports"), {
-      message: msg,
-      score: scoreText,
-      network: window.lastNetwork || "Unknown",
-      time: new Date().toISOString(),
-      country: "Ghana"
-    });
+    await addDoc(collection(db,"fraud_reports"),{message:msg,score:document.getElementById('scoreText').innerText,network:window.lastNetwork||"Unknown",time:new Date().toISOString(),country:"Ghana"});
     alert("Report sent to MoMoGuard Server. Thank you!");
-  }catch(e){
-    alert("Server error: " + e.message + " - Did you create Firestore Database? Go to Build > Firestore > Create Database");
-  }
+  }catch(e){alert("Server error: "+e.message);}
 }
 </script>
 </body>
