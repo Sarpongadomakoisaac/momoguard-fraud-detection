@@ -4,40 +4,57 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MoMoGuard Pro</title>
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#07111f">
 <style>
-body{background:#0d1117;font-family:Arial;margin:0;padding:15px;color:white}
-.card{max-width:650px;margin:auto;padding:20px}
-h1{text-align:center;margin:0;font-size:30px}
-.sub{text-align:center;color:#c9d1d9;font-size:14px}
-label{display:block;font-weight:bold;margin:16px 0 8px}
-textarea,input{width:100%;padding:13px;border-radius:10px;border:1px solid #30363d;background:#161b22;color:white;font-size:16px;box-sizing:border-box}
-textarea{height:110px}
-button{padding:11px 12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin:4px 2px}
-.example{background:#21262d;color:white}
-.btn-yellow{background:#ffcc00;color:black;width:100%;padding:15px;font-size:16px;margin-top:14px}
-.btn-dark{background:#21262d;color:white}
-.btn-red{background:#ff4444;color:white;width:100%;padding:13px;margin-top:14px}
+*{box-sizing:border-box}
+body{margin:0;padding:18px 14px 40px;font-family:Arial,sans-serif;color:white;min-height:100vh;
+background:
+radial-gradient(circle at 15% 10%,rgba(255,204,0,.35),transparent 28%),
+radial-gradient(circle at 85% 20%,rgba(0,204,102,.35),transparent 30%),
+radial-gradient(circle at 50% 90%,rgba(124,58,237,.45),transparent 35%),
+linear-gradient(160deg,#07111f 0%,#0d1b3e 45%,#102a1f 100%);
+background-attachment:fixed}
+.card{max-width:650px;margin:auto;padding:24px 20px;border-radius:24px;
+background:rgba(13,17,23,.78);border:1px solid rgba(255,255,255,.16);
+box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 40px rgba(255,204,0,.12);
+backdrop-filter:blur(14px)}
+h1{text-align:center;margin:0;font-size:34px;letter-spacing:.5px;
+background:linear-gradient(90deg,#fff,#ffcc00,#00ff88);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#dbeafe;font-size:14px;margin:8px 0}
+#serverStatus{font-weight:bold}
+label{display:block;font-weight:bold;margin:18px 0 8px;color:#ffec99}
+textarea,input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.22);
+background:rgba(255,255,255,.08);color:white;font-size:16px;outline:none}
+textarea{height:115px}
+textarea:focus,input:focus{border-color:#ffcc00;box-shadow:0 0 0 3px rgba(255,204,0,.25)}
+::placeholder{color:#b6c2d2}
+button{padding:11px 12px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin:4px 2px;transition:.2s}
+button:active{transform:scale(.97)}
+.example{background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.18)}
+.btn-yellow{background:linear-gradient(90deg,#ffcc00,#ffb300);color:black;width:100%;padding:16px;font-size:17px;margin-top:16px;box-shadow:0 10px 25px rgba(255,204,0,.35)}
+.btn-dark{background:rgba(255,255,255,.12);color:white}
+.btn-red{background:linear-gradient(90deg,#ff2b2b,#ff6b35);color:white;width:100%;padding:14px;margin-top:16px;box-shadow:0 10px 25px rgba(255,43,43,.3)}
 .net{display:flex;gap:8px}
-.net button{flex:1;background:#161b22;color:white;border:1px solid #30363d}
-.net button.active{background:#ffcc00;color:black}
-#result{padding:18px;border-radius:14px;margin-top:18px;text-align:center;font-weight:bold;display:none}
-#resultText{font-size:20px;line-height:1.4}
-.row{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.2);padding:8px 0;margin-top:8px}
-#highlightBox,#deepBox{background:#161b22;border:1px solid #30363d;padding:14px;border-radius:12px;margin-top:14px;font-size:15px;display:none;line-height:1.6;word-break:break-word}
+.net button{flex:1;background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.2);padding:13px}
+.net button.active{background:linear-gradient(90deg,#ffcc00,#00cc66);color:black;box-shadow:0 8px 20px rgba(0,204,102,.35)}
+#result{padding:20px;border-radius:18px;margin-top:20px;text-align:center;font-weight:bold;display:none;box-shadow:0 15px 35px rgba(0,0,0,.4)}
+#resultText{font-size:21px;line-height:1.45;white-space:pre-line}
+.row{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.22);padding:9px 0;margin-top:8px}
+#highlightBox,#deepBox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:16px;border-radius:16px;margin-top:14px;font-size:15px;display:none;line-height:1.65;word-break:break-word}
 #highlightBox b,#deepBox b{color:#ffcc00}
-.red{background:#ffcccc;color:black;padding:1px 4px;border-radius:4px}
-.yellow{background:#ffcc00;color:black;padding:1px 4px;border-radius:4px}
+.red{background:#ffcccc;color:black;padding:1px 5px;border-radius:5px}
+.yellow{background:#ffcc00;color:black;padding:1px 5px;border-radius:5px}
+.footer{text-align:center;font-size:12px;color:#cbd5e1}
 </style>
 </head>
 <body>
 <div class="card">
 <h1>🛡️ MoMoGuard Pro</h1>
 <p class="sub">AI + Deep Scan Fraud Detection (WITH SERVER)</p>
+<p class="sub" id="serverStatus">🟠 Waking AI server...</p>
 
 <label>Paste SMS / WhatsApp Message:</label>
 <textarea id="msg" placeholder="Paste suspicious message here..."></textarea>
-
 <div>
 <button class="example" onclick="setMsg('MTN MoMo: You have won GHS 5000 prize, send your PIN to claim')">Test Fraud 1</button>
 <button class="example" onclick="setMsg('MTN MoMo: Your account has been blocked, click http://mtn-fake.com to verify')">Test Fraud 2</button>
@@ -46,7 +63,6 @@ button{padding:11px 12px;border:none;border-radius:10px;font-weight:bold;cursor:
 
 <label>Sender ID / Number (Optional):</label>
 <input id="sender" placeholder="e.g. MTN, 024XXXXXXX, Unknown">
-
 <label>Select Network:</label>
 <div class="net">
 <button class="active" onclick="setNet(this,'MTN')">MTN</button>
@@ -54,7 +70,7 @@ button{padding:11px 12px;border:none;border-radius:10px;font-weight:bold;cursor:
 <button onclick="setNet(this,'AT')">AT</button>
 </div>
 
-<button class="btn-yellow" id="analyzeBtn" onclick="scan()">🔍 Analyze Message</button>
+<button class="btn-yellow" onclick="scan()">🔍 Analyze Message</button>
 <div>
 <button class="btn-dark" onclick="toggleVoice()">Voice: ON</button>
 <button class="btn-dark" onclick="speakLast()">Hear Again</button>
@@ -70,33 +86,50 @@ button{padding:11px 12px;border:none;border-radius:10px;font-weight:bold;cursor:
 <div id="deepBox"></div>
 
 <button class="btn-red" onclick="reportFraud()">🚨 Report This Fraud to MoMoGuard Server</button>
-<p style="text-align:center;font-size:12px;color:#888">Server: Render AI + Firebase Firestore • Ghana</p>
+<p class="footer">Server: Render AI + Firebase Firestore • Ghana</p>
 </div>
 
 <script>
 let voiceOn=true,lastSpoken="",selectedNetwork="MTN";
 window.lastNetwork="MTN";
+const SERVER='https://momoguard-fraud-detection.onrender.com/predict';
+fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'hello'})})
+.then(()=>document.getElementById('serverStatus').innerText='🟢 AI Server Ready')
+.catch(()=>document.getElementById('serverStatus').innerText='🟠 AI Server waking, Deep Scan ready');
+
 function setNet(btn,n){selectedNetwork=n;window.lastNetwork=n;document.querySelectorAll('.net button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
 function toggleVoice(){voiceOn=!voiceOn;event.target.innerText="Voice: "+(voiceOn?"ON":"OFF");}
-function speak(text){if(!voiceOn)return;lastSpoken=text;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-GH';u.rate=0.9;speechSynthesis.speak(u);}
+function speak(t){if(!voiceOn)return;lastSpoken=t;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-GH';u.rate=0.9;speechSynthesis.speak(u);}
 function speakLast(){if(lastSpoken)speak(lastSpoken);}
 function setMsg(t){document.getElementById('msg').value=t;scan();}
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function showResult(isFraud,score,network,sender,original,high,medium,reasons,note){
+  let r=document.getElementById('result');r.style.display='block';
+  r.style.background=isFraud?'linear-gradient(160deg,#7f1d1d,#450a0a)':'linear-gradient(160deg,#14532d,#052e16)';
+  r.style.border=isFraud?'2px solid #ff2b2b':'2px solid #22c55e';
+  document.getElementById('resultText').innerText=isFraud?'🚨 FRAUD - PHISHING\nSO BE CAREFUL':'✅ SAFE - LEGIT\nMESSAGE LOOKS OK';
+  document.getElementById('scoreText').innerText=score+"%";
+  document.getElementById('networkText').innerText=network;
+  document.getElementById('senderText').innerText=sender||"Not provided";
+  let highlighted=esc(original);
+  high.forEach(w=>highlighted=highlighted.replace(new RegExp('('+w+')','gi'),'<span class="red">$1</span>'));
+  medium.forEach(w=>highlighted=highlighted.replace(new RegExp('('+w+')','gi'),'<span class="yellow">$1</span>'));
+  let hb=document.getElementById('highlightBox');hb.style.display='block';
+  hb.innerHTML="<b>Highlighted Message:</b><br>"+highlighted;
+  let db=document.getElementById('deepBox');db.style.display='block';
+  db.innerHTML="<b>📋 DEEP SCAN REPORT</b><br>Network: "+network+"<br>Score: "+score+"%<br>"+note+"<br><br>"+(reasons.length?reasons.join('<br>'):"🟢 No PIN request, no fake link, no urgent words. Message looks clean.");
+}
 
 async function scan(){
   let original=document.getElementById('msg').value.trim();
   let sender=document.getElementById('sender').value.trim();
   if(!original){alert("Paste a message first");return;}
-  let m=original.toLowerCase();
-  let btn=document.getElementById('analyzeBtn');
-  btn.innerText="⏳ Analyzing... Server fit take 30 seconds wake up";btn.disabled=true;
-
-  let network=selectedNetwork;
+  let m=original.toLowerCase(),network=selectedNetwork;
   if(m.includes('telecel'))network="Telecel";
   else if(m.includes('airteltigo')||m.includes('at money'))network="AT";
   else if(m.includes('mtn'))network="MTN";
   window.lastNetwork=network;
-
   let high=['pin','otp','blocked','claim','prize','won','verify','suspended'];
   let medium=['urgent','click','link','send back','confirm','update'];
   let localScore=0,reasons=[];
@@ -106,39 +139,21 @@ async function scan(){
     if(!m.includes('mtn.com.gh')&&!m.includes('telecel.com.gh')&&!m.includes('airteltigo.com.gh')){localScore+=10;reasons.push("🔴 FAKE LINK: Not official domain (+10)");}}
   if(sender&&!/mtn|telecel|at|vodafone/i.test(sender))reasons.push("🟠 MEDIUM RISK: Sender is not official network ID");
   localScore=Math.min(localScore,95);
-
-  let score=localScore,isFraud=localScore>=40,serverNote="Deep Scan score used";
+  let localFraud=localScore>=40;
+  showResult(localFraud,localScore,network,sender,original,high,medium,reasons,"⏳ Deep Scan result shown, AI Server dey confirm...");
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
   try{
-    let res=await fetch('https://momoguard-fraud-detection.onrender.com/predict',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({text:original})
-    });
+    let res=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:original})});
     let data=await res.json();
-    score=Math.round(data.fraud_probability);
-    isFraud=(data.prediction==='fraud'||score>=50);
-    serverNote="AI Server prediction: "+data.prediction;
-  }catch(e){serverNote="AI Server no respond, Deep Scan score used";}
-
-  let r=document.getElementById('result');r.style.display='block';
-  r.style.background=isFraud?'#5a0d0d':'#0d3b1e';
-  r.style.border=isFraud?'2px solid #ff2b2b':'2px solid #2ea043';
-  document.getElementById('resultText').innerText=isFraud?'🚨 FRAUD - PHISHING\nSO BE CAREFUL':'✅ SAFE - LEGIT\nMESSAGE LOOKS OK';
-  document.getElementById('scoreText').innerText=score+"%";
-  document.getElementById('networkText').innerText=network;
-  document.getElementById('senderText').innerText=sender||"Not provided";
-
-  let highlighted=esc(original);
-  high.forEach(w=>{highlighted=highlighted.replace(new RegExp('('+w+')','gi'),'<span class="red">$1</span>');});
-  medium.forEach(w=>{highlighted=highlighted.replace(new RegExp('('+w+')','gi'),'<span class="yellow">$1</span>');});
-  let hb=document.getElementById('highlightBox');hb.style.display='block';
-  hb.innerHTML="<b>Highlighted Message:</b><br>"+highlighted;
-
-  let db=document.getElementById('deepBox');db.style.display='block';
-  db.innerHTML="<b>📋 DEEP SCAN REPORT</b><br>Network: "+network+"<br>Score: "+score+"%<br>"+serverNote+"<br><br>"+(reasons.length?reasons.join('<br>'):"🟢 No PIN request, no fake link, no urgent words. Message looks clean.");
-
-  speak(isFraud?"Phishing, so be careful. Do not send your PIN.":"The message is correct, no phishing.");
-  btn.innerText="🔍 Analyze Message";btn.disabled=false;
-  r.scrollIntoView({behavior:'smooth'});
+    let score=Math.round(data.fraud_probability);
+    let isFraud=(data.prediction==='fraud'||score>=50);
+    document.getElementById('serverStatus').innerText='🟢 AI Server Ready';
+    showResult(isFraud,score,network,sender,original,high,medium,reasons,"AI Server prediction: "+data.prediction);
+    speak(isFraud?"Phishing, so be careful. Do not send your PIN.":"The message is correct, no phishing.");
+  }catch(e){
+    showResult(localFraud,localScore,network,sender,original,high,medium,reasons,"AI Server no respond, Deep Scan result used");
+    speak(localFraud?"Phishing, so be careful. Do not send your PIN.":"The message is correct, no phishing.");
+  }
 }
 </script>
 
@@ -150,10 +165,8 @@ const app=initializeApp(firebaseConfig);const db=getFirestore(app);
 window.reportFraud=async function(){
   let msg=document.getElementById('msg').value;
   if(!msg.trim()){alert("Paste a message first!");return;}
-  try{
-    await addDoc(collection(db,"fraud_reports"),{message:msg,score:document.getElementById('scoreText').innerText,network:window.lastNetwork||"Unknown",time:new Date().toISOString(),country:"Ghana"});
-    alert("Report sent to MoMoGuard Server. Thank you!");
-  }catch(e){alert("Server error: "+e.message);}
+  try{await addDoc(collection(db,"fraud_reports"),{message:msg,score:document.getElementById('scoreText').innerText,network:window.lastNetwork||"Unknown",time:new Date().toISOString(),country:"Ghana"});alert("Report sent to MoMoGuard Server. Thank you!");}
+  catch(e){alert("Server error: "+e.message);}
 }
 </script>
 </body>
