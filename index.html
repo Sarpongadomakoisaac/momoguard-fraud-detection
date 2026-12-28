@@ -5,40 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MoMoGuard - AI-Powered Mobile Application for Detecting Mobile Money Fraud and SMS Phishing in Ghana</title>
 <meta name="theme-color" content="#07111f">
+<meta name="description" content="AI-powered mobile application for detecting Mobile Money fraud and SMS phishing in Ghana">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://momoguard-fraud-detection.onrender.com">
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:18px 14px 40px;font-family:Arial,sans-serif;color:white;min-height:100vh;
-background:
-radial-gradient(circle at 15% 10%,rgba(255,204,0,.35),transparent 28%),
-radial-gradient(circle at 85% 20%,rgba(0,204,102,.35),transparent 30%),
-radial-gradient(circle at 50% 90%,rgba(124,58,237,.45),transparent 35%),
-linear-gradient(160deg,#07111f 0%,#0d1b3e 45%,#102a1f 100%);
-background-attachment:fixed}
-.card{max-width:650px;margin:auto;padding:24px 20px;border-radius:24px;
-background:rgba(13,17,23,.78);border:1px solid rgba(255,255,255,.16);
-box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 40px rgba(255,204,0,.12);
-backdrop-filter:blur(14px)}
-h1{text-align:center;margin:0;font-size:34px;letter-spacing:.5px;
-background:linear-gradient(90deg,#fff,#ffcc00,#00ff88);-webkit-background-clip:text;background-clip:text;color:transparent}
+body{margin:0;padding:18px 14px 40px;font-family:Arial,sans-serif;color:white;min-height:100vh;background:radial-gradient(circle at 15% 10%,rgba(255,204,0,.35),transparent 28%),radial-gradient(circle at 85% 20%,rgba(0,204,102,.35),transparent 30%),radial-gradient(circle at 50% 90%,rgba(124,58,237,.45),transparent 35%),linear-gradient(160deg,#07111f 0%,#0d1b3e 45%,#102a1f 100%);background-attachment:fixed}
+.card{max-width:650px;margin:auto;padding:24px 20px;border-radius:24px;background:rgba(13,17,23,.78);border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 40px rgba(255,204,0,.12);backdrop-filter:blur(14px)}
+h1{text-align:center;margin:0;font-size:34px;background:linear-gradient(90deg,#fff,#ffcc00,#00ff88);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{text-align:center;color:#dbeafe;font-size:14px;margin:8px 0;line-height:1.5}
 #serverStatus{font-weight:bold}
 label{display:block;font-weight:bold;margin:18px 0 8px;color:#ffec99}
-textarea,input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.22);
-background:rgba(255,255,255,.08);color:white;font-size:16px;outline:none}
+textarea,input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:white;font-size:16px;outline:none}
 textarea{height:115px}
-textarea:focus,input:focus{border-color:#ffcc00;box-shadow:0 0 0 3px rgba(255,204,0,.25)}
-::placeholder{color:#b6c2d2}
-button{padding:11px 12px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin:4px 2px;transition:.2s}
-button:active{transform:scale(.97)}
+button{padding:11px 12px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin:4px 2px}
 .example{background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.18)}
-.btn-yellow{background:linear-gradient(90deg,#ffcc00,#ffb300);color:black;width:100%;padding:16px;font-size:17px;margin-top:16px;box-shadow:0 10px 25px rgba(255,204,0,.35)}
+.btn-yellow{background:linear-gradient(90deg,#ffcc00,#ffb300);color:black;width:100%;padding:16px;font-size:17px;margin-top:16px}
 .btn-dark{background:rgba(255,255,255,.12);color:white}
-.btn-red{background:linear-gradient(90deg,#ff2b2b,#ff6b35);color:white;width:100%;padding:14px;margin-top:16px;box-shadow:0 10px 25px rgba(255,43,43,.3)}
+.btn-red{background:linear-gradient(90deg,#ff2b2b,#ff6b35);color:white;width:100%;padding:14px;margin-top:16px}
 .net{display:flex;gap:8px}
 .net button{flex:1;background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.2);padding:13px}
-.net button.active{background:linear-gradient(90deg,#ffcc00,#00cc66);color:black;box-shadow:0 8px 20px rgba(0,204,102,.35)}
-#result{padding:20px;border-radius:18px;margin-top:20px;text-align:center;font-weight:bold;display:none;box-shadow:0 15px 35px rgba(0,0,0,.4)}
+.net button.active{background:linear-gradient(90deg,#ffcc00,#00cc66);color:black}
+#result{padding:20px;border-radius:18px;margin-top:20px;text-align:center;font-weight:bold;display:none}
 #resultText{font-size:21px;line-height:1.45;white-space:pre-line}
 .row{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.22);padding:9px 0;margin-top:8px}
 #highlightBox,#deepBox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:16px;border-radius:16px;margin-top:14px;font-size:15px;display:none;line-height:1.65;word-break:break-word}
@@ -53,7 +43,6 @@ button:active{transform:scale(.97)}
 <h1>🛡️ MoMoGuard</h1>
 <p class="sub">An AI-Powered Mobile Application for Detecting Mobile Money Fraud and SMS Phishing in Ghana</p>
 <p class="sub" id="serverStatus">🟠 Waking AI server...</p>
-
 <label>Paste SMS Message:</label>
 <textarea id="msg" placeholder="Paste suspicious SMS here..."></textarea>
 <div>
@@ -61,7 +50,6 @@ button:active{transform:scale(.97)}
 <button class="example" onclick="setMsg('MTN MoMo: Your account has been blocked, click http://mtn-fake.com to verify')">Test Fraud 2</button>
 <button class="example" onclick="setMsg('MTN MoMo: You received GHS 200 from 0551234567. Balance GHS 1200. Ref: 123456')">Test Safe</button>
 </div>
-
 <label>🕵️ Sender Verification - Who Sent It? (Optional):</label>
 <input id="sender" placeholder="e.g. MTN, Telecel, 024XXXXXXX">
 <label>Select Network:</label>
@@ -70,13 +58,11 @@ button:active{transform:scale(.97)}
 <button onclick="setNet(this,'Telecel')">Telecel</button>
 <button onclick="setNet(this,'AT')">AT</button>
 </div>
-
 <button class="btn-yellow" onclick="scan()">🔍 Analyze SMS</button>
 <div>
-<button class="btn-dark" onclick="toggleVoice()">Voice: ON</button>
+<button class="btn-dark" onclick="toggleVoice(this)">Voice: ON</button>
 <button class="btn-dark" onclick="speakLast()">Hear Again</button>
 </div>
-
 <div id="result">
 <div id="resultText"></div>
 <div class="row"><span>Risk Score:</span><span id="scoreText"></span></div>
@@ -85,99 +71,75 @@ button:active{transform:scale(.97)}
 </div>
 <div id="highlightBox"></div>
 <div id="deepBox"></div>
-
 <button class="btn-red" onclick="reportFraud()">🚨 Report This Fraud to MoMoGuard Server</button>
 <p class="footer">Server: Render AI + Firebase Firestore • Ghana</p>
 </div>
-
 <script>
-let voiceOn=true,lastSpoken="",selectedNetwork="MTN";
-window.lastNetwork="MTN";
+let voiceOn=true,lastSpoken="",selectedNetwork="MTN";window.lastNetwork="MTN";
 const SERVER='https://momoguard-fraud-detection.onrender.com/predict';
-
-// AUTO-WAKE server as soon as page opens
-fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'hello'})})
-.then(()=>document.getElementById('serverStatus').innerText='🟢 AI Server Ready')
-.catch(()=>document.getElementById('serverStatus').innerText='🟠 AI Server waking, Deep Scan ready');
-
-// KEEP-ALIVE: ping server every 5 minutes so it does not sleep
-setInterval(()=>{
-  fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'hello'})})
-  .then(()=>document.getElementById('serverStatus').innerText='🟢 AI Server Ready')
-  .catch(()=>{});
-},5*60*1000);
-
+fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'hello'})}).then(()=>document.getElementById('serverStatus').innerText='🟢 AI Server Ready').catch(()=>document.getElementById('serverStatus').innerText='🟠 AI Server waking, Deep Scan ready');
+setInterval(()=>{fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'hello'})}).then(()=>document.getElementById('serverStatus').innerText='🟢 AI Server Ready').catch(()=>{});},5*60*1000);
 function setNet(btn,n){selectedNetwork=n;window.lastNetwork=n;document.querySelectorAll('.net button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-function toggleVoice(){voiceOn=!voiceOn;event.target.innerText="Voice: "+(voiceOn?"ON":"OFF");}
+function toggleVoice(btn){voiceOn=!voiceOn;btn.innerText="Voice: "+(voiceOn?"ON":"OFF");}
 function speak(t){if(!voiceOn)return;lastSpoken=t;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-GH';u.rate=0.9;speechSynthesis.speak(u);}
 function speakLast(){if(lastSpoken)speak(lastSpoken);}
 function setMsg(t){document.getElementById('msg').value=t;scan();}
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-
 function showResult(isFraud,score,network,sender,original,high,medium,reasons,note){
-  let r=document.getElementById('result');r.style.display='block';
-  r.style.background=isFraud?'linear-gradient(160deg,#7f1d1d,#450a0a)':'linear-gradient(160deg,#14532d,#052e16)';
-  r.style.border=isFraud?'2px solid #ff2b2b':'2px solid #22c55e';
-  document.getElementById('resultText').innerText=isFraud?'🚨 FRAUD - SMS PHISHING\nSO BE CAREFUL':'✅ SAFE - LEGIT\nSMS LOOKS OK';
-  document.getElementById('scoreText').innerText=score+"%";
-  document.getElementById('networkText').innerText=network;
-  document.getElementById('senderText').innerText=sender||"Not provided";
-  let highlighted=esc(original);
-  high.forEach(w=>highlighted=highlighted.replace(new RegExp('('+w+')','gi'),'<span class="red">$1</span>'));
-  medium.forEach(w=>highlighted=highlighted.replace(new RegExp('('+w+')','gi'),'<span class="yellow">$1</span>'));
-  let hb=document.getElementById('highlightBox');hb.style.display='block';
-  hb.innerHTML="<b>Highlighted SMS:</b><br>"+highlighted;
-  let db=document.getElementById('deepBox');db.style.display='block';
-  db.innerHTML="<b>📋 DEEP SCAN REPORT</b><br>Network: "+network+"<br>Score: "+score+"%<br>"+note+"<br><br>"+(reasons.length?reasons.join('<br>'):"🟢 No PIN request, no fake link, no urgent words. SMS looks clean.");
+let r=document.getElementById('result');r.style.display='block';
+r.style.background=isFraud?'linear-gradient(160deg,#7f1d1d,#450a0a)':'linear-gradient(160deg,#14532d,#052e16)';
+r.style.border=isFraud?'2px solid #ff2b2b':'2px solid #22c55e';
+document.getElementById('resultText').innerText=isFraud?'🚨 FRAUD - SMS PHISHING\nSO BE CAREFUL':'✅ SAFE - LEGIT\nSMS LOOKS OK';
+document.getElementById('scoreText').innerText=score+"%";
+document.getElementById('networkText').innerText=network;
+document.getElementById('senderText').innerText=sender||"Not provided";
+let highlighted=esc(original);
+high.forEach(w=>highlighted=highlighted.replace(new RegExp('('+w+')','gi'),'<span class="red">$1</span>'));
+medium.forEach(w=>highlighted=highlighted.replace(new RegExp('('+w+')','gi'),'<span class="yellow">$1</span>'));
+let hb=document.getElementById('highlightBox');hb.style.display='block';hb.innerHTML="<b>Highlighted SMS:</b><br>"+highlighted;
+let db=document.getElementById('deepBox');db.style.display='block';
+db.innerHTML="<b>📋 DEEP SCAN REPORT</b><br>Network: "+network+"<br>Score: "+score+"%<br>"+note+"<br><br>"+(reasons.length?reasons.join('<br>'):"🟢 No PIN request, no fake link, no urgent words. SMS looks clean.");
 }
-
 async function scan(){
-  let original=document.getElementById('msg').value.trim();
-  let sender=document.getElementById('sender').value.trim();
-  if(!original){alert("Paste an SMS first");return;}
-  let m=original.toLowerCase(),network=selectedNetwork;
-  if(m.includes('telecel'))network="Telecel";
-  else if(m.includes('airteltigo')||m.includes('at money'))network="AT";
-  else if(m.includes('mtn'))network="MTN";
-  window.lastNetwork=network;
-  let high=['pin','otp','blocked','claim','prize','won','verify','suspended'];
-  let medium=['urgent','click','link','send back','confirm','update'];
-  let localScore=0,reasons=[];
-  high.forEach(w=>{if(m.includes(w)){localScore+=20;reasons.push("🔴 HIGH RISK: "+w+" found (+20)");}});
-  medium.forEach(w=>{if(m.includes(w)){localScore+=10;reasons.push("🟠 MEDIUM RISK: "+w+" found (+10)");}});
-  if(m.includes('http')){localScore+=25;reasons.push("🔴 HIGH RISK: Link found (+25)");
-    if(!m.includes('mtn.com.gh')&&!m.includes('telecel.com.gh')&&!m.includes('airteltigo.com.gh')){localScore+=10;reasons.push("🔴 FAKE LINK: Not official domain (+10)");}}
-  if(sender&&!/mtn|telecel|at|vodafone/i.test(sender))reasons.push("🟠 MEDIUM RISK: Sender is not official network ID");
-  localScore=Math.min(localScore,95);
-  let localFraud=localScore>=40;
-  // INSTANT result, no waiting for server
-  showResult(localFraud,localScore,network,sender,original,high,medium,reasons,"⏳ Deep Scan result shown, AI Server dey confirm...");
-  document.getElementById('result').scrollIntoView({behavior:'smooth'});
-  try{
-    let res=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:original})});
-    let data=await res.json();
-    let score=Math.round(data.fraud_probability);
-    let isFraud=(data.prediction==='fraud'||score>=50);
-    document.getElementById('serverStatus').innerText='🟢 AI Server Ready';
-    showResult(isFraud,score,network,sender,original,high,medium,reasons,"AI Server prediction: "+data.prediction);
-    speak(isFraud?"SMS phishing, so be careful. Do not send your PIN.":"The SMS is correct, no phishing.");
-  }catch(e){
-    showResult(localFraud,localScore,network,sender,original,high,medium,reasons,"AI Server no respond, Deep Scan result used");
-    speak(localFraud?"SMS phishing, so be careful. Do not send your PIN.":"The SMS is correct, no phishing.");
-  }
+let original=document.getElementById('msg').value.trim();let sender=document.getElementById('sender').value.trim();
+if(!original){alert("Paste an SMS first");return;}
+let m=original.toLowerCase(),network=selectedNetwork;
+if(m.includes('telecel'))network="Telecel";else if(m.includes('airteltigo')||m.includes('at money'))network="AT";else if(m.includes('mtn'))network="MTN";
+window.lastNetwork=network;
+let high=['pin','otp','blocked','claim','prize','won','verify','suspended'];
+let medium=['urgent','click','link','send back','confirm','update'];
+let localScore=0,reasons=[];
+high.forEach(w=>{if(m.includes(w)){localScore+=20;reasons.push("🔴 HIGH RISK: "+w+" found (+20)");}});
+medium.forEach(w=>{if(m.includes(w)){localScore+=10;reasons.push("🟠 MEDIUM RISK: "+w+" found (+10)");}});
+if(m.includes('http')){localScore+=25;reasons.push("🔴 HIGH RISK: Link found (+25)");if(!m.includes('mtn.com.gh')&&!m.includes('telecel.com.gh')&&!m.includes('airteltigo.com.gh')){localScore+=10;reasons.push("🔴 FAKE LINK: Not official domain (+10)");}}
+if(sender&&!/^(mtn|telecel|at|vodafone)$/i.test(sender.trim()))reasons.push("🟠 MEDIUM RISK: Sender is not official network ID");
+localScore=Math.min(localScore,95);let localFraud=localScore>=40;
+showResult(localFraud,localScore,network,sender,original,high,medium,reasons,"⏳ Deep Scan result shown, AI Server dey confirm...");
+document.getElementById('result').scrollIntoView({behavior:'smooth'});
+try{
+let res=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:original})});
+let data=await res.json();let p=Number(data.fraud_probability);let score=Math.round(p<=1?p*100:p);
+let isFraud=(data.prediction==='fraud'||score>=50);
+document.getElementById('serverStatus').innerText='🟢 AI Server Ready';
+showResult(isFraud,score,network,sender,original,high,medium,reasons,"AI Server prediction: "+data.prediction);
+speak(isFraud?"SMS phishing, so be careful. Do not send your PIN.":"The SMS is correct, no phishing.");
+}catch(e){
+showResult(localFraud,localScore,network,sender,original,high,medium,reasons,"AI Server no respond, Deep Scan result used");
+speak(localFraud?"SMS phishing, so be careful. Do not send your PIN.":"The SMS is correct, no phishing.");
 }
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js');}
 </script>
-
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import{getFirestore,collection,addDoc}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyAqt8xMJTC2I4QOQipDijgF7eU-A8SWWQ4",authDomain:"momoguard-fraud-detection.firebaseapp.com",projectId:"momoguard-fraud-detection",storageBucket:"momoguard-fraud-detection.firebasestorage.app",messagingSenderId:"68253927326",appId:"1:68253927326:web:ddb39155a2712b84eaf88f"};
 const app=initializeApp(firebaseConfig);const db=getFirestore(app);
 window.reportFraud=async function(){
-  let msg=document.getElementById('msg').value;
-  if(!msg.trim()){alert("Paste an SMS first!");return;}
-  try{await addDoc(collection(db,"fraud_reports"),{message:msg,score:document.getElementById('scoreText').innerText,network:window.lastNetwork||"Unknown",time:new Date().toISOString(),country:"Ghana"});alert("Report sent to MoMoGuard Server. Thank you!");}
-  catch(e){alert("Server error: "+e.message);}
+let msg=document.getElementById('msg').value;
+if(!msg.trim()){alert("Paste an SMS first!");return;}
+try{await addDoc(collection(db,"fraud_reports"),{message:msg,score:document.getElementById('scoreText').innerText,network:window.lastNetwork||"Unknown",time:new Date().toISOString(),country:"Ghana"});alert("Report sent to MoMoGuard Server. Thank you!");}
+catch(e){alert("Server error: "+e.message);}
 }
 </script>
 </body>
