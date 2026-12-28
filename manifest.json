@@ -1,15 +1,26 @@
 {
-  "name": "MoMoGuard",
+  "name": "MoMoGuard - AI-Powered Mobile Application for Detecting Mobile Money Fraud and SMS Phishing in Ghana",
   "short_name": "MoMoGuard",
-  "start_url": ".",
+  "description": "AI-powered mobile application for detecting Mobile Money fraud and SMS phishing in Ghana",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#FFF8E1",
-  "theme_color": "#FFCC00",
+  "orientation": "portrait",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
