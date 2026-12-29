@@ -8,12 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for s in 192 512; do
-            if ! file icon-$s.png | grep -q PNG; then
-              convert icon-$s.png -resize ${s}x${s}! tmp.png
-              mv tmp.png icon-$s.png
-            fi
-          done
+          pip install pillow
+          python3 - << 'PY'
+          from PIL import Image
+          for s in (192, 512):
+              Image.open(f'icon-{s}.png').convert('RGB').resize((s, s)).save(f'icon-{s}.png', 'PNG')
+          PY
           git config user.name github-actions
           git config user.email actions@github.com
           git add icon-192.png icon-512.png
