@@ -1,0 +1,20 @@
+name: Fix icons
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for s in 192 512; do
+            if ! file icon-$s.png | grep -q PNG; then
+              convert icon-$s.png -resize ${s}x${s}! tmp.png
+              mv tmp.png icon-$s.png
+            fi
+          done
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add icon-192.png icon-512.png
+          git diff --cached --quiet || (git commit -m "Convert icons to real PNG" && git push)
